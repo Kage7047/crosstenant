@@ -48,6 +48,7 @@ Without `-allow-writes`, PUT, POST and DELETE routes are listed as skipped and n
   - `denied`: a 2xx from the follow-up is a finding.
   - `as`: the tenant making the follow-up, `a` by default.
 - Every call uses freshly seeded objects, so one route's changes do not hide another route's.
+- Seeding is a write: it creates objects as tenant A before every call, even without `-allow-writes`. Use test tenants, not real customers.
 
 ## Planted bugs
 

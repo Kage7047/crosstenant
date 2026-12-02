@@ -39,3 +39,10 @@ func TestPointerErrors(t *testing.T) {
 		}
 	}
 }
+
+func TestFillEscapesIDsFromTheServer(t *testing.T) {
+	got := fill("/notes/{note}/export", map[string]string{"note": "../admin?x=1"})
+	if want := "/notes/..%2Fadmin%3Fx=1/export"; got != want {
+		t.Fatalf("fill = %q, want %q", got, want)
+	}
+}

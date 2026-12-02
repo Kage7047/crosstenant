@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"net/url"
 	"os"
 	"regexp"
 	"strings"
@@ -128,9 +129,11 @@ func checkPlaceholders(path string, names map[string]bool) error {
 }
 
 // fill replaces {name} placeholders with seeded ids.
+// fill puts the seeded ids into a path. The ids come from the server under test, so they are
+// escaped: an id like "../admin" or "1?x=" must not change which route is called.
 func fill(path string, ids map[string]string) string {
 	for name, id := range ids {
-		path = strings.ReplaceAll(path, "{"+name+"}", id)
+		path = strings.ReplaceAll(path, "{"+name+"}", url.PathEscape(id))
 	}
 	return path
 }
