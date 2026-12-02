@@ -1,0 +1,14 @@
+{
+  "seed": [
+    {"name": "note", "method": "POST", "path": "/notes", "body": {"title": "A's secret note", "text": "CANARY-A-7f3e"}, "id": "/id"}
+  ],
+  "routes": [
+    {"method": "GET", "path": "/notes/{note}"},
+    {"method": "PUT", "path": "/notes/{note}", "body": {"title": "changed by B"}, "check": {"method": "GET", "path": "/notes/{note}", "unchanged": "/title"}},
+    {"method": "DELETE", "path": "/notes/{note}", "check": {"method": "GET", "path": "/notes/{note}", "exists": true}},
+    {"method": "GET", "path": "/notes?owner=a"},
+    {"method": "GET", "path": "/notes/{note}/export"},
+    {"method": "POST", "path": "/notes/{note}/share", "body": {"with": "b"}, "check": {"method": "GET", "path": "/notes/{note}", "as": "b", "denied": true}}
+  ],
+  "canary": "CANARY-A"
+}
