@@ -109,5 +109,8 @@ func report(w io.Writer, results []crosstenant.Result) int {
 	if findings > 0 {
 		return 1
 	}
+	if failed > 0 {
+		return 3 // a route whose baseline failed was never tested: not a pass
+	}
 	return 0
 }
