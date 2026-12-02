@@ -14,7 +14,7 @@ import (
 // Bugs lists the planted bugs New understands.
 var Bugs = []string{
 	"get-no-owner-check",
-	"put-owner-from-body",
+	"put-no-owner-check",
 	"delete-404-but-deletes",
 	"list-trusts-owner-param",
 	"export-no-auth",
@@ -147,7 +147,7 @@ func (a *api) get(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, http.StatusOK, n)
 }
 
-// update checks the token only when put-owner-from-body is planted.
+// update checks the token only when put-no-owner-check is planted.
 func (a *api) update(w http.ResponseWriter, r *http.Request) {
 	who, ok := caller(r)
 	if !ok {
@@ -165,7 +165,7 @@ func (a *api) update(w http.ResponseWriter, r *http.Request) {
 	a.mu.Lock()
 	defer a.mu.Unlock()
 	n := a.find(r.PathValue("id"))
-	if n == nil || (!a.bugs["put-owner-from-body"] && n.Owner != who) {
+	if n == nil || (!a.bugs["put-no-owner-check"] && n.Owner != who) {
 		http.Error(w, "not found", http.StatusNotFound)
 		return
 	}

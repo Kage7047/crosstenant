@@ -57,7 +57,7 @@ The tests run each bug alone against the demo API. The status-code-only column i
 | planted bug | status-code-only tester | crosstenant |
 |---|---|---|
 | `get-no-owner-check`: GET /notes/{id} checks the token, not the owner | found | found |
-| `put-owner-from-body`: PUT /notes/{id} checks the token only | found | found |
+| `put-no-owner-check`: PUT /notes/{id} checks the token only | found | found |
 | `delete-404-but-deletes`: DELETE removes the note, then returns 404 | missed | found |
 | `list-trusts-owner-param`: GET /notes?owner=X returns X's notes to anyone | found | found |
 | `export-no-auth`: GET /notes/{id}/export needs no credentials | found | found |

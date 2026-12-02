@@ -26,7 +26,7 @@ var plantedBugs = []struct {
 	statusOnly bool
 }{
 	{"get-no-owner-check", "GET /notes/{note}", []string{"POST /notes/{note}/share"}, true},
-	{"put-owner-from-body", "PUT /notes/{note}", nil, true},
+	{"put-no-owner-check", "PUT /notes/{note}", nil, true},
 	{"delete-404-but-deletes", "DELETE /notes/{note}", nil, false},
 	{"list-trusts-owner-param", "GET /notes?owner=a", nil, true},
 	{"export-no-auth", "GET /notes/{note}/export", nil, true},
