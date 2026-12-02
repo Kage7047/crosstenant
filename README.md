@@ -18,7 +18,8 @@ go run ./cmd/crosstenant -config examples/demo.json -base http://localhost:8080 
 
 Tokens are read from environment variables, so they stay out of shell history. `-token-a` and `-token-b` also work.
 
-Output is a table of route, caller, result and evidence, followed by a summary line. Exit status is 1 if there is any finding, 2 on a config or usage error, and 0 otherwise.
+Output is a table of route, caller, result and evidence, followed by a summary line. Exit status is 1 if there is any finding, 2 on a config or usage error, 3 if a route's baseline failed
+(so that route was never tested, and CI must not count it as a pass), and 0 otherwise.
 
 Without `-allow-writes`, PUT, POST and DELETE routes are listed as skipped and not sent.
 
