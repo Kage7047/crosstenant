@@ -1,5 +1,7 @@
 # crosstenant
 
+[![ci](https://github.com/Kage7047/crosstenant/actions/workflows/ci.yml/badge.svg)](https://github.com/Kage7047/crosstenant/actions/workflows/ci.yml)
+
 crosstenant finds broken object-level authorization (BOLA / IDOR) and tenant isolation bugs in HTTP JSON APIs. Tenant A creates objects, then every route is replayed as tenant B and with no credentials, using A's object IDs. Any route where B or an anonymous caller can read, change or delete A's data is reported. The repository includes a demo API with six planted bugs, and tests that check the tester finds each one and reports nothing on the fixed version.
 
 **Only point crosstenant at systems you own or are authorized to test, such as targets in a bug bounty's scope. With `-allow-writes` it sends PUT, POST and DELETE requests, which change and delete data on the target.**
